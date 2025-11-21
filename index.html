@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adens Currency Converter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffe1e1 0, #ffc7c7 40%, #ff9fb3 100%);
+      color: #222222;
+    }
+
+    .converter-wrapper {
+      width: 100%;
+      max-width: 480px;
+      padding: 28px 24px 32px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .heading-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    h1 {
+      font-size: 22px;
+      letter-spacing: 0.03em;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #666666;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffe5f0;
+      color: #b3005a;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 13px;
+      color: #444444;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select,
+    input[type="number"] {
+      flex: 1;
+      padding: 10px 11px;
+      font-size: 14px;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      background: #fdfdfd;
+      outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.08s ease;
+      appearance: none;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      border-color: #ff7aa2;
+      box-shadow: 0 0 0 3px rgba(255, 122, 162, 0.25);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .swap-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 2px 0 4px;
+    }
+
+    .swap-row span {
+      font-size: 12px;
+      color: #999999;
+    }
+
+    button {
+      margin-top: 6px;
+      padding: 10px 16px;
+      font-size: 15px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff7aa2, #ff5f6d);
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 24px rgba(255, 122, 162, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(255, 122, 162, 0.45);
+      filter: brightness(1.06);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(255, 122, 162, 0.35);
+      filter: brightness(0.97);
+    }
+
+    #result_text {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fff4f8;
+      font-size: 15px;
+      font-weight: 600;
+      color: #b3005a;
+      min-height: 24px;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #888888;
+      text-align: right;
+    }
+
+    @media (max-width: 520px) {
+      .converter-wrapper {
+        margin: 16px;
+        padding: 22px 18px 26px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="converter-wrapper">
+    <div class="heading">
+      <div class="heading-text">
+        <h1>Adens Currency Converter</h1>
+        <p class="tagline">Live rates from Frankfurter API</p>
+      </div>
+      <span class="badge">Real time</span>
+    </div>
+
+    <form id="converter_form">
+      <div class="field">
+        <label for="from_currency">From currency</label>
+        <div class="input-row">
+          <select id="from_currency" name="from_currency" required></select>
+        </div>
+      </div>
+
+      <div class="swap-row">
+        <span>Convert to</span>
+      </div>
+
+      <div class="field">
+        <label for="to_currency">To currency</label>
+        <div class="input-row">
+          <select id="to_currency" name="to_currency" required></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="amount_input">Amount</label>
+        <input
+          id="amount_input"
+          name="amount_input"
+          type="number"
+          step="0.01"
+          min="0"
+          placeholder="Enter amount"
+          required
+        />
+      </div>
+
+      <button type="submit">Convert now</button>
+    </form>
+
+    <div id="result_text"></div>
+    <div class="hint">Rates may vary across providers</div>
+  </div>
+
+  <script>
+    window.onload = function () {
+      const fromSelect = document.getElementById("from_currency");
+      const toSelect = document.getElementById("to_currency");
+      const form = document.getElementById("converter_form");
+      const resultText = document.getElementById("result_text");
+
+      // Load currency options
+      fetch("https://api.frankfurter.dev/v1/currencies")
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          Object.keys(data).forEach(function (code) {
+            const name = data[code];
+
+            const optFrom = document.createElement("option");
+            optFrom.value = code;
+            optFrom.innerHTML = name + " (" + code + ")";
+            fromSelect.appendChild(optFrom);
+
+            const optTo = document.createElement("option");
+            optTo.value = code;
+            optTo.innerHTML = name + " (" + code + ")";
+            toSelect.appendChild(optTo);
+          });
+
+          fromSelect.value = "USD";
+          toSelect.value = "EUR";
+        })
+        .catch(function () {
+          alert("Could not load currencies");
+        });
+
+      // Convert on submit
+      form.onsubmit = function (evt) {
+        evt.preventDefault();
+
+        const from = fromSelect.value;
+        const to = toSelect.value;
+        const amtStr = document.getElementById("amount_input").value;
+        const amt = parseFloat(amtStr);
+
+        if (isNaN(amt)) {
+          alert("Please enter a valid number");
+          return;
+        }
+        if (from === to) {
+          alert("You cannot convert the same currency");
+          return;
+        }
+
+        resultText.textContent = "";
+
+        const url = "https://api.frankfurter.dev/v1/latest?base=" + from + "&symbols=" + to;
+
+        fetch(url)
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            const rate = data.rates[to];
+            if (!rate) {
+              alert("No rate available");
+              return;
+            }
+
+            var converted = amt * rate;
+
+            // show no decimals if it is a whole number, otherwise show two
+            var formatted =
+              converted % 1 === 0 ? String(converted) : converted.toFixed(2);
+
+            resultText.textContent =
+              amt + " " + from + " is equal to " + formatted + " " + to;
+          })
+          .catch(function () {
+            alert("Error getting conversion");
+          });
+      };
+    };
+  </script>
+</body>
+</html>
